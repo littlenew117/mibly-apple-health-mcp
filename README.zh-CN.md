@@ -15,7 +15,9 @@
 
 # Apple Health MCP — Mibly Receiver
 
-一个开源的 **Apple Health MCP 服务**:把你的 Apple Health(HealthKit)数据——睡眠、步数、心率、HRV、运动、体重、体脂等——接入 Claude Desktop/Code、Codex,或任何你自己搭建、自己运行的 AI Agent(只要支持 MCP 即可)。
+一个开源的 **Apple Health MCP 服务**,为你的 Personal Agent 而做:把你的 Apple Health(HealthKit)数据——睡眠、步数、心率、HRV、运动、体重、体脂等——接入你正在用的 Agent。
+
+**支持:** OpenClaw · Hermes Agent · Claude · 你自己搭建的 bot——也支持 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot 等编程类 Agent。只要支持 MCP 即可。
 
 **Local 模式:你的数据不会经过 Mibly 的服务器。** 无需账号、无云端、无遥测。数据加密存放在你自己掌控的机器上,而本仓库就是实现这一点的代码。
 

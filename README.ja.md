@@ -16,7 +16,9 @@
 
 # Apple Health MCP — Mibly Receiver
 
-オープンソースの **Apple Health MCP サーバー**です。Apple ヘルスケア(HealthKit)のデータ——睡眠、歩数、心拍数、HRV、ワークアウト、体重、体脂肪など——を、Claude Desktop/Code、Codex、またはご自身で構築・運用するあらゆる AI(MCP に対応していればOK)で使えるようにします。
+Personal Agent のための、オープンソースの **Apple Health MCP サーバー**です。Apple ヘルスケア(HealthKit)のデータ——睡眠、歩数、心拍数、HRV、ワークアウト、体重、体脂肪など——を、いつも使っている Agent で使えるようにします。
+
+**対応:** OpenClaw · Hermes Agent · Claude · 自作の bot——Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot などのコーディング Agent にも対応。MCP に対応していれば使えます。
 
 **Local モード:あなたのデータが Mibly のサーバーを通ることはありません。** アカウント不要、クラウドなし、テレメトリなし。データはあなたが管理するマシン上に暗号化して保存され、このリポジトリがそのためのコードです。
 
