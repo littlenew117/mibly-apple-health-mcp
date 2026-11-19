@@ -80,7 +80,7 @@ MCP 客户端通过 HTTP 连接 `http://<ip>:7345/mcp`,并带上请求头 `Autho
 
 如果你在 App 里重新生成了 token,请用新的 `MIBLY_TOKEN` 重启。旧的加密数据无法用新密钥解密,所以 Receiver 会从空库开始。
 
-代码地图:`src/index.ts`(路由)· `src/auth.ts`(token 校验)· `src/config.ts`(`~/.mibly/config.json`)· `src/ingest.ts`(校验)· `src/store.ts`(加密、保留、查询)· `src/mcp.ts`(两个工具)。运行测试:`npm test`。
+代码地图:`src/index.ts`(路由)· `src/auth.ts`(token 校验)· `src/config.ts`(`~/.mibly/config.json`)· `src/ingest.ts`(校验)· `src/store.ts`(加密、保留、查询)· `src/mcp.ts`(三个工具——`send_sketch` 在这里永远返回拒绝，见 `sketch.ts`；只是为了让 Agent 调用工具的代码不用区分本地/云端，跟 Mibly Pro 云端专属的手表涂鸦功能保持对称）。运行测试:`npm test`。
 
 ## 开机自动启动
 

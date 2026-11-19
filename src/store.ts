@@ -45,7 +45,7 @@ function isNewerOrSame(a: HealthSample, b: HealthSample): boolean {
 }
 
 /** Reported by GET /status so the Mibly app knows which protocol features this receiver has. */
-export const RECEIVER_VERSION = "1.2.1";
+export const RECEIVER_VERSION = "1.3.0";
 export const CAPABILITIES = [
   "bodyFat",
   "restingHeartRate",

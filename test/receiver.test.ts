@@ -148,15 +148,26 @@ describe("MCP over Streamable HTTP", () => {
     return JSON.parse(r.content[0].text);
   };
 
-  it("identifies as mibly 0.1.0 and lists exactly two tools", async () => {
+  it("identifies as mibly 0.1.0 and lists exactly three tools", async () => {
     const client = await connect();
     assert.deepEqual(client.getServerVersion()?.name, "mibly");
     assert.deepEqual(client.getServerVersion()?.version, "0.1.0");
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map((t) => t.name).sort(), ["health_detail", "health_now"]);
+    assert.deepEqual(tools.map((t) => t.name).sort(), ["health_detail", "health_now", "send_sketch"]);
     const detail = tools.find((t) => t.name === "health_detail")!;
     assert.deepEqual((detail.inputSchema as any).required.sort(), ["end", "start", "type"]);
     assert.ok((detail.inputSchema as any).properties.type.enum.includes("bodyFat"));
+    await client.close();
+  });
+
+  it("send_sketch always rejects — this receiver has no Watch pairing or push delivery", async () => {
+    const client = await connect();
+    const out: any = await client.callTool({
+      name: "send_sketch",
+      arguments: { strokes: [{ color: "lime", width: 6, points: [[0, 0], [255, 255]] }] },
+    });
+    assert.equal(out.isError, true);
+    assert.equal(out.content[0].text, "涂鸦需要 Mibly Pro 云端连接");
     await client.close();
   });
 

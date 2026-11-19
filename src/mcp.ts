@@ -1,5 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
+import { sketchInputSchema } from "./sketch.js";
 import { RETENTION_DAYS, type HealthStore } from "./store.js";
 import { SAMPLE_TYPES } from "./types.js";
 
@@ -50,6 +51,22 @@ export function createMcpServer(store: HealthStore): McpServer {
       store.recordQuery(`health_detail:${type}`);
       return text(store.detail(type, start, end));
     }
+  );
+
+  // Same name and input shape as the Relay's send_sketch (Mibly Watch spec
+  // §2 "本地和云端对称") — an Agent's tool-call code never needs to branch on
+  // local vs cloud. This receiver has no Apple Watch pairing or push
+  // delivery to offer, so it always rejects; the Watch sketch feature itself
+  // is Pro cloud-only (see agent.md).
+  server.registerTool(
+    "send_sketch",
+    {
+      title: "Draw a sketch on the user's Apple Watch",
+      description:
+        "Draws a sketch on the user's paired Apple Watch. This Local receiver has no Watch pairing or push delivery and always rejects — this tool requires Mibly Pro with Cloud sync. Present on this receiver only so Agent tool-call code doesn't need to branch on local vs cloud; see agent.md.",
+      inputSchema: sketchInputSchema.shape,
+    },
+    async () => ({ content: [{ type: "text", text: "涂鸦需要 Mibly Pro 云端连接" }], isError: true })
   );
 
   return server;

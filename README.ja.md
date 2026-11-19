@@ -81,7 +81,7 @@ MCP クライアントは `http://<ip>:7345/mcp` に HTTP で接続し、ヘッ�
 
 アプリでトークンを再生成した場合は、新しい `MIBLY_TOKEN` で再起動してください。古い暗号化データは新しい鍵では復号できないため、Receiver は空の状態から始まります。
 
-コードの構成:`src/index.ts`(ルート)· `src/auth.ts`(トークン検証)· `src/config.ts`(`~/.mibly/config.json`)· `src/ingest.ts`(検証)· `src/store.ts`(暗号化、保持、クエリ)· `src/mcp.ts`(2つのツール)。テストは `npm test` で実行します。
+コードの構成:`src/index.ts`(ルート)· `src/auth.ts`(トークン検証)· `src/config.ts`(`~/.mibly/config.json`)· `src/ingest.ts`(検証)· `src/store.ts`(暗号化、保持、クエリ)· `src/mcp.ts`(3つのツール——`send_sketch` はここでは常に拒否を返します。`sketch.ts` 参照。これは Mibly Pro のクラウド専用の Watch 落書き機能と対称にして、Agent 側のツール呼び出しコードがローカル/クラウドを区別しなくて済むようにするためだけの存在です)。テストは `npm test` で実行します。
 
 ## 起動時に自動で立ち上げる
 

@@ -59,7 +59,7 @@ Arrival order does not matter, so a backfill of older samples never overwrites a
 
 ## `GET /status`
 
-200 `{"version": "1.2.1", "capabilities": [...], "lastPushAt": <ISO|null>, "lastQueryAt": <ISO|null>, "lastQueryTool": <"health_now"|"health_detail:<type>"|null>}`.
+200 `{"version": "1.3.0", "capabilities": [...], "lastPushAt": <ISO|null>, "lastQueryAt": <ISO|null>, "lastQueryTool": <"health_now"|"health_detail:<type>"|null>}`.
 `lastPushAt` is persisted; the other two are runtime-only.
 
 `version` and `capabilities` let the app tell receivers apart; a receiver that omits them is treated as an older one.
@@ -70,15 +70,20 @@ Only advertise a capability you implement.
 ## `POST /mcp`
 
 MCP Streamable HTTP, stateless (no session id; fresh transport and server per request).
-Server name `mibly`, version `0.1.0`. Exactly two tools; results are one text content item
-containing pretty-printed JSON (not `structuredContent`).
+Server name `mibly`, version `0.1.0`. Exactly three tools; `health_now`/`health_detail` results are one text content
+item containing pretty-printed JSON (not `structuredContent`).
 
 - `health_now` (no arguments): the latest sample per type, flattened, plus `lastPushAt`. Types never received are absent.
   With no data: `{"lastPushAt": null}`.
 - `health_detail` (`type`, `start`, `end`, all required strings): a JSON array of stored samples of that
   `type` whose `start` is within `[max(start, now - 365 days), end]`.
+- `send_sketch` (`strokes`, required array; `message`, optional string — see the Relay's own `send_sketch` for the
+  full shape): always returns an error result, `"涂鸦需要 Mibly Pro 云端连接"`. Present with the same name and input
+  shape as the Relay's Pro-only Watch sketch tool purely so an Agent's tool-call code never has to branch on local
+  vs cloud — this receiver has no Apple Watch pairing or push delivery to offer.
 
-Both record `lastQueryAt` / `lastQueryTool`. They read only what was pushed; they never contact the phone or HealthKit.
+`health_now`/`health_detail` record `lastQueryAt` / `lastQueryTool`. All three read/write nothing from the phone or
+HealthKit beyond what was already pushed; `send_sketch` here specifically does nothing at all besides reject.
 
 ## Storage
 
