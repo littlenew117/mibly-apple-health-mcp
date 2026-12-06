@@ -144,6 +144,8 @@ curl -H "Authorization: Bearer <token>" http://<ip>:7345/status
 3. 旧的 `heartRate` 记录(没有 `heartRateSummary` 的单次读数)会在启动时被删除,因为 `heartRate` 现在是按小时汇总。其他数据全部保留。
 4. 检查 `GET /status`:应该能看到新的 `version` 和 `capabilities`。
 
+**运动详情(Receiver 1.4.0 起)。**Mibly 1.2.4 及以上可以为每次运动带上类型、活动卡路里、距离和平均/最大心率(`workoutDetails`)。App 只会发给在 `capabilities` 里声明了 `workoutDetails` 的 Receiver,所以升级到 1.4.0 才能收到;在此之前运动仍然正常同步,只有时长。缺少某个字段表示无数据或未授权,不是 0(比如瑜伽没有距离)。详见 [PROTOCOL.md](PROTOCOL.md)。
+
 Mibly App 的新功能需要对应版本的 Receiver;旧版 App 配新版 Receiver 仍然可以正常使用。
 
 ## Local 与 Cloud

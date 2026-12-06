@@ -145,6 +145,8 @@ Update in place; do not set up a second receiver.
 
 Newer Mibly app features need the matching receiver version; older apps keep working with a newer receiver.
 
+**Workout details (receiver 1.4.0+).** Mibly 1.2.4 and later can send each workout's type, active calories, distance and average/max heart rate (`workoutDetails`). The app only sends them to a receiver that lists `workoutDetails` in `capabilities`, so update to 1.4.0 to get them; until then workouts keep syncing with duration only. A missing field means no data or no permission, never 0 (for example, yoga has no distance). See [PROTOCOL.md](PROTOCOL.md).
+
 ## Local vs Cloud
 
 | | Local (Free) | Cloud (Pro) |

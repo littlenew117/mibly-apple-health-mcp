@@ -145,6 +145,8 @@ curl -H "Authorization: Bearer <token>" http://<ip>:7345/status
 3. 旧形式の `heartRate` レコード(`heartRateSummary` のない単発の測定値)は、`heartRate` が 1 時間ごとの集計になったため、起動時に削除されます。それ以外のデータはすべて保持されます。
 4. `GET /status` を確認します。新しい `version` と `capabilities` が表示されるはずです。
 
+**ワークアウトの詳細(Receiver 1.4.0 以降)。** Mibly 1.2.4 以降は、各ワークアウトの種類・アクティブカロリー・距離・平均/最大心拍数(`workoutDetails`)を送れます。アプリは `capabilities` に `workoutDetails` を載せている Receiver にだけ送るため、1.4.0 に更新すると受け取れます。それまでは、ワークアウトは従来どおり時間だけで同期されます。項目がない場合は「データなし、または未許可」を意味し、0 ではありません(たとえばヨガには距離がありません)。詳しくは [PROTOCOL.md](PROTOCOL.md) を参照してください。
+
 Mibly アプリの新機能には、対応するバージョンの Receiver が必要です。古いアプリは新しい Receiver でも引き続き使えます。
 
 ## Local と Cloud
