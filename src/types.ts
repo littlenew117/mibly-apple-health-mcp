@@ -25,6 +25,20 @@ export interface HeartRateSummary {
 }
 
 /**
+ * Optional details on a `workout` sample (`value` stays the duration in minutes). Every key is
+ * optional: a missing key means no data or no permission, never 0. Keys added by newer phones are
+ * stored and returned untouched, so treat the object as opaque JSON.
+ */
+export interface WorkoutDetails {
+  workoutType?: string; // readable lowercase name, e.g. "running"; "other" when unnamed
+  activeEnergyKcal?: number;
+  distanceM?: number; // metres
+  avgHeartRateBpm?: number;
+  maxHeartRateBpm?: number;
+  [extra: string]: unknown;
+}
+
+/**
  * One reading as pushed by the iPhone. Only the fields below are validated;
  * everything else (the Sleep summary fields `date`, `totalSleepMinutes`,
  * `deepMinutes`, ..., `sleepEnd`, which may be null) is stored and returned
@@ -40,6 +54,7 @@ export interface HealthSample {
   /** Stable identity chosen by the phone. When present it is the dedupe key. */
   sampleId?: string;
   heartRateSummary?: HeartRateSummary;
+  workoutDetails?: WorkoutDetails;
   [extra: string]: unknown;
 }
 

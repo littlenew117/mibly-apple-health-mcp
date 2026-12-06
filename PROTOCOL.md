@@ -40,6 +40,7 @@ JSON body, up to 2 MB:
   `{"min":number,"avg":number,"max":number,"count":number,"context":"sedentary"|"active"|"unknown"}` (`min <= avg <= max`).
   One hour can arrive once per `context`. The in-progress hour is re-sent with updated values. A malformed `heartRateSummary` is a 400.
   Older phones send single readings without `heartRateSummary`; they are stored as-is.
+- `workout`: `value` is the duration in minutes. An optional `workoutDetails` object may carry `workoutType` (readable lowercase name such as `running`, `swimming`, `yoga`, or `other`), `activeEnergyKcal`, `distanceM` (metres), `avgHeartRateBpm`, `maxHeartRateBpm`. Every key is optional; a missing key means no data or no permission and must never be stored or shown as 0. Store the object untouched (opaque JSON) so keys added later survive. A `workoutDetails` that is not an object, or has a non-numeric or negative number, is a 400. The app sends it only to receivers that list `workoutDetails` in `capabilities`.
 - `restingHeartRate` and `walkingHeartRateAverage`: one sample per day, `value` in bpm, `unit` `bpm`.
 - `menstrualFlow` exists only in Local mode.
 - Invalid body: 400 `{"error":"malformed payload: expected { samples: HealthSample[] }"}`.
@@ -59,12 +60,12 @@ Arrival order does not matter, so a backfill of older samples never overwrites a
 
 ## `GET /status`
 
-200 `{"version": "1.3.0", "capabilities": [...], "lastPushAt": <ISO|null>, "lastQueryAt": <ISO|null>, "lastQueryTool": <"health_now"|"health_detail:<type>"|null>}`.
+200 `{"version": "1.4.0", "capabilities": [...], "lastPushAt": <ISO|null>, "lastQueryAt": <ISO|null>, "lastQueryTool": <"health_now"|"health_detail:<type>"|null>}`.
 `lastPushAt` is persisted; the other two are runtime-only.
 
 `version` and `capabilities` let the app tell receivers apart; a receiver that omits them is treated as an older one.
 Current capabilities: `bodyFat`, `restingHeartRate`, `walkingHeartRateAverage`, `heartRateSummary`, `sampleIdUpsert` (the Dedupe rule above),
-`latestByEnd` (the Latest rule above), `backfill` (safe to receive about seven days of history after pairing).
+`latestByEnd` (the Latest rule above), `backfill` (safe to receive about seven days of history after pairing), `workoutDetails` (accepts and stores the optional workout details above).
 Only advertise a capability you implement.
 
 ## `POST /mcp`
@@ -104,4 +105,5 @@ HealthKit beyond what was already pushed; `send_sketch` here specifically does n
 - `null` stage minutes mean unavailable, never 0.
 - `bodyFat.value` is already a percentage.
 - `heartRate` samples are hourly summaries (`heartRateSummary`: min/avg/max/count and `context` sedentary/active/unknown); the newest hour may be in progress.
+- `workout.value` is minutes; `workoutDetails` may add `workoutType`, `activeEnergyKcal`, `distanceM` (metres), `avgHeartRateBpm`, `maxHeartRateBpm`. A missing field means no data or no permission, never 0 (yoga has no distance; do not report "0 kcal").
 - `restingHeartRate` and `walkingHeartRateAverage` are separate daily values; never derive resting heart rate from `heartRate` minimums.

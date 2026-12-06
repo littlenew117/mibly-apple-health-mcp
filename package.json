@@ -1,6 +1,6 @@
 {
   "name": "mibly-apple-health-mcp",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Reference Local receiver and MCP server for the Mibly iPhone app. Stores pushed Apple Health data encrypted on your own machine and exposes it to your Personal Agent or any MCP client.",
   "license": "MIT",
   "type": "module",

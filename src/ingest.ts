@@ -21,6 +21,16 @@ function isValidHeartRateSummary(v: unknown): boolean {
   );
 }
 
+const WORKOUT_NUMBER_KEYS = ["activeEnergyKcal", "distanceM", "avgHeartRateBpm", "maxHeartRateBpm"] as const;
+
+// Known keys are checked; keys this version does not know are kept untouched (a newer phone may add more).
+function isValidWorkoutDetails(v: unknown): boolean {
+  if (typeof v !== "object" || v === null || Array.isArray(v)) return false;
+  const d = v as Record<string, unknown>;
+  if (d.workoutType !== undefined && typeof d.workoutType !== "string") return false;
+  return WORKOUT_NUMBER_KEYS.every((k) => d[k] === undefined || (isNum(d[k]) && (d[k] as number) >= 0));
+}
+
 // Deliberately shallow: required fields and their JS types only. Optional and
 // extra fields (e.g. the Sleep summary) are kept exactly as the phone sent them.
 // `type` is checked separately so an unknown type skips that sample instead of
@@ -35,7 +45,8 @@ function hasValidShape(s: unknown): s is HealthSample {
     typeof x.value === "number" &&
     typeof x.unit === "string" &&
     (x.sampleId === undefined || typeof x.sampleId === "string") &&
-    (x.heartRateSummary === undefined || isValidHeartRateSummary(x.heartRateSummary))
+    (x.heartRateSummary === undefined || isValidHeartRateSummary(x.heartRateSummary)) &&
+    (x.workoutDetails === undefined || isValidWorkoutDetails(x.workoutDetails))
   );
 }
 

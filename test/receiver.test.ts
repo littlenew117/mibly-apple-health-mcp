@@ -94,11 +94,29 @@ describe("/status and /ingest", () => {
     assert.equal(res.status, 200);
     const status = await res.json();
     assert.match(status.version, /^\d+\.\d+\.\d+$/);
-    for (const c of ["bodyFat", "restingHeartRate", "walkingHeartRateAverage", "heartRateSummary", "sampleIdUpsert", "latestByEnd", "backfill"]) {
+    for (const c of ["bodyFat", "restingHeartRate", "walkingHeartRateAverage", "heartRateSummary", "sampleIdUpsert", "latestByEnd", "backfill", "workoutDetails"]) {
       assert.ok(status.capabilities.includes(c), c);
     }
     const { version: _v, capabilities: _c, ...rest } = status;
     assert.deepEqual(rest, { lastPushAt: null, lastQueryAt: null, lastQueryTool: null });
+  });
+
+  it("stores workoutDetails untouched, including keys it does not know", async () => {
+    const details = { workoutType: "running", activeEnergyKcal: 380, distanceM: 5200, avgHeartRateBpm: 150, maxHeartRateBpm: 172, elevationM: 40 };
+    const post = await fetch(BASE + "/ingest", {
+      method: "POST",
+      headers: { ...AUTH, "content-type": "application/json" },
+      body: JSON.stringify({ samples: [{ type: "workout", start: "2026-12-01T08:00:00.000Z", end: "2026-12-01T08:30:00.000Z", value: 30, unit: "min", sampleId: "w1", workoutDetails: details }] }),
+    });
+    assert.equal(post.status, 200);
+    for (const bad of [{ workoutType: 37 }, { activeEnergyKcal: -1 }, { distanceM: "5" }, "x", []]) {
+      const res = await fetch(BASE + "/ingest", {
+        method: "POST",
+        headers: { ...AUTH, "content-type": "application/json" },
+        body: JSON.stringify({ samples: [{ type: "workout", start: "a", end: "b", value: 30, unit: "min", workoutDetails: bad }] }),
+      });
+      assert.equal(res.status, 400, JSON.stringify(bad));
+    }
   });
 
   it("400 on malformed payloads", async () => {
