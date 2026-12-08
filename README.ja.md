@@ -160,6 +160,15 @@ Mibly アプリの新機能には、対応するバージョンの Receiver が�
 
 このリポジトリは Local のみを対象としています。共有するデータの種類を選べ、いつでも種類ごとにオフにできます。
 
+## ガイド・関連リンク
+
+- [Mibly 公式サイト](https://mibly.app/ja/)・[アップデート履歴](https://mibly.app/ja/updates/)
+- [Apple Health MCP ガイド（英語）](https://mibly.app/apple-health-mcp/) — Apple Health と MCP 対応 AI の連携解説
+- [Apple Health を Claude に接続（英語）](https://mibly.app/claude-apple-health/) — Claude / Claude Code 向けセットアップ手順
+- [AI ワークアウト分析ガイド（英語）](https://mibly.app/ai-workout-analysis/) — 消費カロリー・距離・心拍数の分析とすぐ使えるプロンプト集
+- [Apple Health MCP ツール比較（英語）](https://mibly.app/compare/) — Mibly と他の連携・エクスポートツールとの比較
+- [よくある質問 FAQ（英語）](https://mibly.app/faq/)
+
 ## 注意事項
 
 - Mibly は診断や医療上の判断を行いません。あなたが共有を選んだデータに AI がアクセスできるようにするだけです。

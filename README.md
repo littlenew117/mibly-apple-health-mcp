@@ -158,6 +158,15 @@ Newer Mibly app features need the matching receiver version; older apps keep wor
 
 This repository covers Local only. You choose which data types are shared and can turn each one off at any time.
 
+## Guides & Resources
+
+- [Mibly Website](https://mibly.app/) & [Release Updates](https://mibly.app/updates/)
+- [Apple Health MCP Guide](https://mibly.app/apple-health-mcp/) — How Mibly connects HealthKit to MCP-compatible AI agents
+- [Connect Apple Health to Claude](https://mibly.app/claude-apple-health/) — Step-by-step setup for Claude & Claude Code
+- [AI Workout Analysis with Apple Health](https://mibly.app/ai-workout-analysis/) — Analyze active calories, distance, and heart rate with ready-to-use prompts
+- [Compare Apple Health MCP Options](https://mibly.app/compare/) — Mibly vs other Apple Health MCP tools and export apps
+- [FAQ](https://mibly.app/faq/)
+
 ## Notes
 
 - Mibly does not diagnose or make medical decisions. It only gives your agent access to the data you choose to share.

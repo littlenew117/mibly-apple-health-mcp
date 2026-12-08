@@ -159,6 +159,15 @@ Mibly App 的新功能需要对应版本的 Receiver;旧版 App 配新版 Receiv
 
 本仓库只涵盖 Local。你可以选择共享哪些数据类型,并随时关闭其中任何一种。
 
+## 指南与相关页面
+
+- [Mibly 官网](https://mibly.app/zh/)与[版本更新记录](https://mibly.app/zh/updates/)
+- [Apple Health MCP 指南（英文）](https://mibly.app/apple-health-mcp/) — 了解 Mibly 如何将 Apple Health 接入支持 MCP 的 AI Agent
+- [将 Apple Health 接入 Claude（英文）](https://mibly.app/claude-apple-health/) — Claude 与 Claude Code 接入指南
+- [用 AI 分析 Apple Health 运动详情（英文）](https://mibly.app/ai-workout-analysis/) — 查看活动卡路里、距离与心率分析及开箱即用 Prompt
+- [Apple Health MCP 方案对比（英文）](https://mibly.app/compare/) — Mibly 与其他 Apple Health MCP 及导出工具对比
+- [常见问题 FAQ（英文）](https://mibly.app/faq/)
+
 ## 说明
 
 - Mibly 不做诊断,也不做医疗决策。它只是让你的 Agent 访问你选择共享的数据。
